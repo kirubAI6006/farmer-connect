@@ -40,3 +40,86 @@ cd apps/web && npm test && npm run build
 ## GitHub Pages Deployment
 
 Pushing to `main` automatically runs [.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml) to test, build, and deploy `apps/web/dist` to GitHub Pages.
+
+---
+
+<!-- STANDARDIZED_README_V1 -->
+
+## Standardized Architecture & Project Overview
+
+### Tech Stack by Category
+| Category | Technologies & Libraries | Purpose |
+|---|---|---|
+| **DevOps & CI/CD** | ci.yml, deploy-pages.yml | Automated build, test, and deployment |
+
+### UI Skeleton & Layout Architecture
+### Desktop & Workspace Skeleton
+```text
++--------------------+-------------------------------------------------------------+
+| SIDEBAR NAV        | HEADER: [ Search ] [ Filter ] [ Status ] [ Theme ]          |
+|                    +-------------------------------------------------------------+
+|  • Overview         |
+|  • Explorer         |
+|  • Analytics        |
+|  • Settings         |
+|                    |  MAIN WORKSPACE (farmer-connect)                               |
+|                    |  • Summary KPIs & Domain Controls                           |
+|                    |  • Interactive Cards / Tables / Visuals                     |
+|                    |  • Backend / Data: Core Data & Workflows                  |
++--------------------+-------------------------------------------------------------+
+```
+
+### Project, File & Folder Structure
+```text
+farmer-connect/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── deploy-pages.yml
+├── apps/
+│   ├── api/
+│   │   ├── data/
+│   │   ├── migrations/
+│   │   ├── scripts/
+│   │   ├── src/
+│   │   ├── tests/
+│   │   ├── Dockerfile
+│   │   └── pyproject.toml
+│   └── web/
+│       ├── public/
+│       ├── src/
+│       ├── index.html
+│       ├── package-lock.json
+│       ├── package.json
+│       ├── tsconfig.json
+│       ├── tsconfig.tsbuildinfo
+│       └── vite.config.ts
+├── docs/
+│   ├── 01-implementation-plan-and-ai-sdlc.md
+│   ├── 02-high-level-design.md
+│   ├── 03-low-level-design.md
+│   ├── DOC-25-FARMER-LEGAL-CONNECT.md
+│   ├── DOC-26-UZHAVAR-EXCHANGE.md
+│   ├── EXPERT_REVIEW.md
+│   ├── feed-01.md
+│   ├── feed-03.md
+│   ├── feeds.md
+│   ├── feeds1.md
+│   ├── IMPLEMENTATION_STATUS.md
+│   ├── REFACTOR_PLAN.md
+│   ├── service-brd.md
+│   ├── TN_GEO_AND_COMPOSER_REPORT.md
+│   └── TN_LGD_CATEGORIZED_DIRECTORY.md
+├── evals/
+│   └── run_ai_eval.py
+├── infra/
+│   └── docker-compose.yml
+├── .gitignore
+├── Farmer-BRD-v1.0.md
+├── farmer-brd-v3.md
+├── farmer-brd.md
+└── README.md
+```
+
+### Source & Repository Reference
+- **Repository:** https://github.com/kiru6006/farmer-connect
